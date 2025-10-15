@@ -1,0 +1,21 @@
+# Basic 
+
+@baseUrl = http://localhost:3000
+@contentType = application/json
+
+#http://localhost:3000/
+
+GET {{baseUrl}}/tasks
+
+GET {{baseUrl}}/tasks/123
+
+// create task
+POST {{baseUrl}}/tasks
+Content-Type: {{contentType}}
+{
+  "title": "Task 1",
+  "description": "Task 1 description",
+  "taskSTatus": "OPEN"
+}
+
+

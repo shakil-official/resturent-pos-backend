@@ -1,0 +1,61 @@
+# version: '3.8'
+
+services:
+    # PostgreSQL Database
+    db:
+        image: postgres:latest
+        container_name: postgres_db
+        environment:
+            POSTGRES_USER: root
+            POSTGRES_PASSWORD: root123
+            POSTGRES_DB: restaurant_db
+        ports:
+            - '5431:5432'
+        volumes:
+            - postgres_data:/var/lib/postgresql/data
+        networks:
+            - app-network
+
+    # Adminer (Database Management)
+    adminer:
+        image: adminer:latest
+        container_name: adminer
+        ports:
+            - '8080:8080'
+        depends_on:
+            - db
+        networks:
+            - app-network
+
+    # Backend (NestJS)
+    backend:
+        container_name: nestjs_backend
+        build:
+            context: ./
+            dockerfile: Dockerfile
+        ports:
+            - '3000:3000'
+        volumes:
+            - ./:/usr/src/app
+            - /usr/src/app/node_modules
+        environment:
+            DATABASE_HOST: db
+            DATABASE_PORT: 5432
+            DATABASE_USER: root
+            DATABASE_PASSWORD: root123
+            DATABASE_NAME: restaurant_db
+            JWT_SECRET: secret
+            JWT_EXPIRES_IN: 30m
+        depends_on:
+            - db
+        networks:
+            - app-network
+
+# Volumes
+volumes:
+    postgres_data:
+
+# Networks
+networks:
+    app-network:
+        driver: bridge
