@@ -1,6 +1,8 @@
 import { DataSource } from 'typeorm';
 import { registerAs } from '@nestjs/config';
 import { TypeOrmModuleOptions } from '@nestjs/typeorm';
+import 'dotenv/config'; // ✅ এই লাইনটি যোগ করো
+
 
 // const typeConfig = {};
 
@@ -22,6 +24,8 @@ export const typeOrmConfig = registerAs(
     // },
   }),
 );
+
+console.log(process.env.DATABASE_PORT);
 
 export const dataSource = new DataSource({
   type: 'postgres',

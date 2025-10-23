@@ -1,0 +1,4 @@
+import { Entity, PrimaryGeneratedColumn, Column, ManyToOne, JoinColumn, CreateDateColumn } from 'typeorm';
+import { Customer } from './customer.entity';
+import { Table } from './table.entity';
+@Entity('orders') export class Order { @PrimaryGeneratedColumn() id: number; @ManyToOne(() => Customer) @JoinColumn({ name: 'customer_id' }) customer: Customer; @Column('decimal', { precision: 10, scale: 2 }) discount: number; @Column('decimal', { precision: 12, scale: 2 }) price: number; @Column({ nullable: true }) coupon_code: string; @Column({ type: 'timestamp', nullable: true }) order_date: Date; @Column({ type: 'timestamp', nullable: true }) delivery_time: Date; @Column({ length: 50, default: 'pending' }) order_status: string; @ManyToOne(() => Table, { nullable: true }) @JoinColumn({ name: 'table_id' }) table: Table; @Column({ length: 50 }) order_type: string; }
